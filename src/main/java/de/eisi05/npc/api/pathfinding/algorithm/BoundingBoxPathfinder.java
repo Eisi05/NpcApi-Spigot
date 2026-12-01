@@ -27,7 +27,6 @@ import java.util.function.BiConsumer;
 public class BoundingBoxPathfinder extends AbstractPathfinder
 {
     private final double gridStep;
-    private final NavOptions options;
 
     /**
      * Constructs a new BoundingBoxPathfinder with default step and movement settings.
@@ -86,9 +85,8 @@ public class BoundingBoxPathfinder extends AbstractPathfinder
     public BoundingBoxPathfinder(int maxIterations, boolean allowDiagonal, double entityHeight, double entityWidth, double gridStep,
                                  @NotNull NavOptions options)
     {
-        super(maxIterations, allowDiagonal, entityHeight, entityWidth);
+        super(maxIterations, allowDiagonal, entityHeight, entityWidth,  options.copy());
         this.gridStep = Math.clamp(gridStep, 0.05, 1.0);
-        this.options = options.copy();
     }
 
     private static @NotNull NavOptions defaultOptions()

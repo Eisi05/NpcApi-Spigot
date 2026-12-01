@@ -9,6 +9,7 @@ import de.eisi05.npc.api.pathfinding.algorithm.AbstractPathfinder;
 import de.eisi05.npc.api.pathfinding.environment.ChunkSnapshotView;
 import de.eisi05.npc.api.pathfinding.movement.MoveType;
 import de.eisi05.npc.api.pathfinding.movement.NavCapabilities;
+import de.eisi05.npc.api.pathfinding.movement.NavOptions;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -132,7 +133,9 @@ public class PathfindingUtils
         List<MoveType> fullMoves = new ArrayList<>();
         int totalSegments = waypoints.size() - 1;
 
-        AbstractPathfinder pathfinder = (factory == null ? NpcApi.config.pathfinderFactory() : factory)
+        AbstractPathfinder.PathfinderFactory<?> selectedFactory = factory == null ? NpcApi.config.pathfinderFactory() : factory;
+        double stepHeight = selectedFactory.getOptions() == null ? NavOptions.DEFAULT_STEP_HEIGHT : selectedFactory.getOptions().getStepHeight();
+        AbstractPathfinder pathfinder = selectedFactory
                 .create(maxIterations, allowDiagonalMovement, entityHeight, entityWidth)
                 .useCapabilities(capabilities)
                 .useCancellation(cancelled)
@@ -142,6 +145,7 @@ public class PathfindingUtils
         if(world != null)
             pathfinder.useBlockView(ChunkSnapshotView.create(world, waypoints));
 
+        int completedIterations = 0;
         for(int i = 0; i < totalSegments; i++)
         {
             if(cancelled != null && cancelled.getAsBoolean())
@@ -151,12 +155,13 @@ public class PathfindingUtils
             Location end = waypoints.get(i + 1);
 
             final int currentSegmentIndex = i;
+            final int iterationsBefore = completedIterations;
             PathResult segment = pathfinder.getPathResult(start, end, (segmentProgress, iterations) ->
             {
                 if(progressListener != null)
                 {
                     double overallProgress = (currentSegmentIndex + segmentProgress) / totalSegments;
-                    progressListener.accept(overallProgress, iterations);
+                    progressListener.accept(overallProgress, iterationsBefore + iterations);
                 }
             });
 
@@ -191,8 +196,9 @@ public class PathfindingUtils
                 fullPathPoints.add(location.clone());
             fullMoves.addAll(segmentMoves);
 
+            completedIterations += pathfinder.getLastIterations();
             if(progressListener != null)
-                progressListener.accept((currentSegmentIndex + 1.0) / totalSegments, 0);
+                progressListener.accept((currentSegmentIndex + 1.0) / totalSegments, completedIterations);
         }
 
         if(!fullPathPoints.isEmpty() && !waypoints.isEmpty())
@@ -204,7 +210,7 @@ public class PathfindingUtils
             finalPathPoint.setPitch(finalWaypoint.getPitch());
         }
 
-        return new Path(fullPathPoints, waypoints, fullMoves);
+        return new Path(fullPathPoints, waypoints, fullMoves, stepHeight);
     }
 
     /**
