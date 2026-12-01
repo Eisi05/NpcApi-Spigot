@@ -10,6 +10,7 @@ import de.eisi05.npc.api.NpcApi;
 import de.eisi05.npc.api.ai.Goal;
 import de.eisi05.npc.api.enums.NpcVisibility;
 import de.eisi05.npc.api.enums.SkinParts;
+import de.eisi05.npc.api.listeners.BedrockConnectionListener;
 import de.eisi05.npc.api.manager.NpcCombatManager;
 import de.eisi05.npc.api.manager.NpcManager;
 import de.eisi05.npc.api.manager.NpcVisibilityManager;
@@ -156,6 +157,10 @@ public class NpcOption<T, S extends Serializable>
             {
                 if(!show || !npc.name.isStatic())
                 {
+                    boolean bedrock = BedrockConnectionListener.isBedrockPlayer(player);
+                    long firstRemoval = bedrock ? 20L : 1L;
+                    long secondRemoval = bedrock ? 200L : 50L;
+
                     new BukkitRunnable()
                     {
                         @Override
@@ -164,7 +169,7 @@ public class NpcOption<T, S extends Serializable>
                             if(player != null && npc.getUUID() != null)
                                 WrappedServerPlayer.fromPlayer(player).sendPacket(new PlayerInfoRemovePacket(List.of(npc.getUUID())));
                         }
-                    }.runTaskLater(NpcApi.plugin, 1);
+                    }.runTaskLater(NpcApi.plugin, firstRemoval);
                     new BukkitRunnable()
                     {
                         @Override
@@ -173,7 +178,7 @@ public class NpcOption<T, S extends Serializable>
                             if(player != null && npc.getUUID() != null)
                                 WrappedServerPlayer.fromPlayer(player).sendPacket(new PlayerInfoRemovePacket(List.of(npc.getUUID())));
                         }
-                    }.runTaskLater(NpcApi.plugin, 50);
+                    }.runTaskLater(NpcApi.plugin, secondRemoval);
                 }
                 return new PlayerInfoUpdatePacket(PlayerInfoUpdatePacket.Action.ADD_PLAYER, npc.getServerPlayer());
             }).loadBefore(true);

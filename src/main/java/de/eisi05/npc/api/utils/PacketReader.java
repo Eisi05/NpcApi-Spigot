@@ -96,19 +96,23 @@ public class PacketReader
                         Bukkit.getScheduler().runTask(NpcApi.plugin, () ->
                         {
                             long amount = NpcManager.unloadMonsterNpcs(player.getWorld());
-                            Bukkit.getOnlinePlayers().stream().filter(player1 -> player1.isOp() || player1.hasPermission("npc.admin"))
-                                    .forEach(player1 ->
-                                            player1.sendMessage(ChatColor.RED + "Unloaded " + amount + " NPCs because the difficulty changed to peaceful!"));
+                            if(amount <= 0)
+                                return;
+
+                            if(!player.isOp() && !player.hasPermission("npc.admin"))
+                                return;
+
+                            player.sendMessage(ChatColor.RED + "Unloaded " + amount + " NPC(s) because the difficulty changed to peaceful!");
                         });
-
-                        return;
                     }
-
-                    NpcManager.loadMonsterNpcs((location, runnable) ->
+                    else
                     {
-                        if(location.getWorld().equals(player.getWorld()))
-                            Bukkit.getScheduler().runTask(NpcApi.plugin, runnable);
-                    });
+                        NpcManager.loadMonsterNpcs((location, runnable) ->
+                        {
+                            if(location.getWorld().equals(player.getWorld()))
+                                Bukkit.getScheduler().runTask(NpcApi.plugin, runnable);
+                        });
+                    }
                 }
                 super.write(ctx, msg, promise);
             }

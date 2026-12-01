@@ -37,6 +37,12 @@ public abstract class NpcHolder implements InventoryHolder
     private volatile boolean unsavedChanges = false;
 
     /**
+     * While true, option changes of this holder do not send packets (set by the NPC constructor while it fills in the default options, instead of changing the
+     * global {@code autoUpdate} setting, which other threads read at the same time).
+     */
+    protected volatile boolean suppressAutoUpdate = false;
+
+    /**
      * Checks if there are any unsaved changes for this NPC holder.
      *
      * @return {@code true} if there are unsaved changes, {@code false} otherwise.
@@ -133,7 +139,7 @@ public abstract class NpcHolder implements InventoryHolder
             options.put(uuid, playerOptions);
         }
 
-        if(NpcApi.config.autoUpdate() && this instanceof NPC npc)
+        if(NpcApi.config.autoUpdate() && !suppressAutoUpdate && this instanceof NPC npc)
         {
             if(option.equals(NpcOption.SKIN) || option.equals(NpcOption.USE_PLAYER_SKIN))
             {
@@ -254,7 +260,7 @@ public abstract class NpcHolder implements InventoryHolder
     {
         Map<NpcOption<?, ?>, Object> playerOptions = this.options.computeIfAbsent(uuid, k -> new HashMap<>());
         playerOptions.putAll(options);
-        if(NpcApi.config.autoUpdate() && this instanceof NPC npc)
+        if(NpcApi.config.autoUpdate() && !suppressAutoUpdate && this instanceof NPC npc)
             npc.reload();
     }
 
