@@ -309,7 +309,7 @@ public class Var
         return Reflections.invokeMethod(nmsItem, "get", component.getHandle()).get();
     }
 
-    @Mapping(range = @Mapping.Range(from = Versions.V26_1, to = Versions.V26_3), path = "net.minecraft.network.chat.ResolutionContext$Builder")
+    @Mapping(range = @Mapping.Range(from = Versions.V26_1, to = Versions.V26_4), path = "net.minecraft.network.chat.ResolutionContext$Builder")
     private static class ResolutionContextBuilder extends Wrapper
     {
         private ResolutionContextBuilder()
@@ -317,7 +317,7 @@ public class Var
             super(createInstance(ResolutionContextBuilder.class));
         }
 
-        @Mapping(range = @Mapping.Range(from = Versions.V26_1, to = Versions.V26_3), path = "withSource")
+        @Mapping(range = @Mapping.Range(from = Versions.V26_1, to = Versions.V26_4), path = "withSource")
         public @NotNull ResolutionContextBuilder withSource(@Nullable WrappedCommandSourceStack sourceStack)
         {
             if(sourceStack == null)
@@ -327,29 +327,29 @@ public class Var
             return this;
         }
 
-        @Mapping(range = @Mapping.Range(from = Versions.V26_1, to = Versions.V26_3), path = "withEntityOverride")
+        @Mapping(range = @Mapping.Range(from = Versions.V26_1, to = Versions.V26_4), path = "withEntityOverride")
         public @NotNull ResolutionContextBuilder withEntityOverride(@Nullable WrappedEntity<?> entityOverride)
         {
             invokeWrappedMethod(entityOverride == null ? null : entityOverride.getHandle());
             return this;
         }
 
-        @Mapping(range = @Mapping.Range(from = Versions.V26_1, to = Versions.V26_3), path = "build")
+        @Mapping(range = @Mapping.Range(from = Versions.V26_1, to = Versions.V26_4), path = "build")
         public @NotNull Object build()
         {
             return invokeWrappedMethod();
         }
     }
 
-    @Mapping(range = @Mapping.Range(from = Versions.V1_21_5, to = Versions.V26_3), path = "net.minecraft.core.component.DataComponents")
+    @Mapping(range = @Mapping.Range(from = Versions.V1_21_5, to = Versions.V26_4), path = "net.minecraft.core.component.DataComponents")
     public static class DataComponents extends Wrapper
     {
-        @Mapping(range = @Mapping.Range(from = Versions.V1_21_5, to = Versions.V26_3), path = "WEAPON")
+        @Mapping(range = @Mapping.Range(from = Versions.V1_21_5, to = Versions.V26_4), path = "WEAPON")
         @Mapping(fixed = @Mapping.Fixed(Versions.V1_21_11), path = "E")
         @Mapping(range = @Mapping.Range(from = Versions.V1_21_5, to = Versions.V1_21_9), path = "B")
         public static final DataComponents WEAPON = new DataComponents(getStaticWrappedFieldValue("WEAPON").orElseThrow());
 
-        @Mapping(range = @Mapping.Range(from = Versions.V1_21_11, to = Versions.V26_3), path = "ATTACK_RANGE")
+        @Mapping(range = @Mapping.Range(from = Versions.V1_21_11, to = Versions.V26_4), path = "ATTACK_RANGE")
         @Mapping(fixed = @Mapping.Fixed(Versions.V1_21_11), path = "F")
         public static final DataComponents ATTACK_RANGE = new DataComponents(getStaticWrappedFieldValue("ATTACK_RANGE").orElseThrow());
 

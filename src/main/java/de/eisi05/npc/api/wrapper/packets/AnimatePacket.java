@@ -12,7 +12,7 @@ import org.jetbrains.annotations.Nullable;
 import java.io.Serializable;
 import java.util.Arrays;
 
-@Mapping(range = @Mapping.Range(from = Versions.V26_1, to = Versions.V26_3), path = "net.minecraft.network.protocol.game.ClientboundAnimatePacket")
+@Mapping(range = @Mapping.Range(from = Versions.V26_1, to = Versions.V26_4), path = "net.minecraft.network.protocol.game.ClientboundAnimatePacket")
 @Mapping(range = @Mapping.Range(from = Versions.V1_20_6, to = Versions.V1_21_11), path = "net.minecraft.network.protocol.game.PacketPlayOutAnimation")
 public class AnimatePacket extends PacketWrapper
 {
@@ -82,7 +82,7 @@ public class AnimatePacket extends PacketWrapper
         }
     }
 
-    @Mapping(range = @Mapping.Range(from = Versions.V1_20_6, to = Versions.V26_3),
+    @Mapping(range = @Mapping.Range(from = Versions.V1_20_6, to = Versions.V26_4),
             path = "net.minecraft.network.protocol.game.ClientboundHurtAnimationPacket")
     public static class HurtAnimationPacket extends PacketWrapper
     {
@@ -92,7 +92,7 @@ public class AnimatePacket extends PacketWrapper
         }
     }
 
-    @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_3), path = "net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket")
+    @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_4), path = "net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket")
     public static class SwingAnimationPacket extends PacketWrapper
     {
         protected SwingAnimationPacket(int entityId, InteractionHand hand, SwingAnimation animation)
@@ -100,7 +100,7 @@ public class AnimatePacket extends PacketWrapper
             super(createInstance(SwingAnimationPacket.class, entityId, hand.getHandle(), animation.getHandle()));
         }
 
-        @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_3), path = "net.minecraft.world.item.component.SwingAnimation")
+        @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_4), path = "net.minecraft.world.item.component.SwingAnimation")
         public static class SwingAnimation extends Wrapper
         {
             private static final int DEFAULT_DURATION_WHACK = 6;
@@ -112,16 +112,16 @@ public class AnimatePacket extends PacketWrapper
             }
         }
 
-        @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_3), path = "net.minecraft.world.item.SwingAnimationType")
+        @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_4), path = "net.minecraft.world.item.SwingAnimationType")
         public enum SwingAnimationType implements EnumWrapper
         {
-            @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_3), path = "NONE")
+            @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_4), path = "NONE")
             NONE,
 
-            @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_3), path = "WHACK")
+            @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_4), path = "WHACK")
             WHACK,
 
-            @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_3), path = "STAB")
+            @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_4), path = "STAB")
             STAB;
 
             @Override

@@ -11,7 +11,7 @@ import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-@Mapping(range = @Mapping.Range(from = Versions.V26_1, to = Versions.V26_3), path = "net.minecraft.server.level.ServerEntity")
+@Mapping(range = @Mapping.Range(from = Versions.V26_1, to = Versions.V26_4), path = "net.minecraft.server.level.ServerEntity")
 @Mapping(range = @Mapping.Range(from = Versions.V1_21, to = Versions.V1_21_11), path = "net.minecraft.server.level.EntityTrackerEntry")
 public class WrappedEntityTrackerEntry extends Wrapper
 {
@@ -38,10 +38,10 @@ public class WrappedEntityTrackerEntry extends Wrapper
             return createInstance(WrappedEntityTrackerEntry.class, entity.getServer(), entity, UpdateInterval.NEVER, false, null, Set.of());
     }
 
-    @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_3), path = "net.minecraft.world.entity.UpdateInterval")
+    @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_4), path = "net.minecraft.world.entity.UpdateInterval")
     private static class UpdateInterval
     {
-        @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_3), path = "NEVER")
+        @Mapping(range = @Mapping.Range(from = Versions.V26_3, to = Versions.V26_4), path = "NEVER")
         private static final Object NEVER = getStaticWrappedFieldValue("NEVER").orElse(null);
     }
 }
