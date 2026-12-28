@@ -352,10 +352,11 @@ public class NpcOption<T, S extends Serializable>
 
                 byte modifier = 0x40;
 
-                if(color == null)
+                boolean glowing = color != null;
+                if(!glowing)
                 {
                     entityData.set(accessor, (byte) (flags & ~modifier));
-                    return SetEntityDataPacket.create(npc.entity.getId(), entityData);
+                    color = ChatColor.WHITE;
                 }
 
                 var teamPair = getTeam(player, npc);
@@ -365,7 +366,8 @@ public class NpcOption<T, S extends Serializable>
 
                 var teamPacket = SetPlayerTeamPacket.createAddOrModifyPacket(team, !teamPair.getSecond());
 
-                entityData.set(accessor, (byte) (flags | modifier));
+                if(glowing)
+                    entityData.set(accessor, (byte) (flags | modifier));
 
                 return new BundlePacket(teamPacket, SetEntityDataPacket.create(npc.entity.getId(), entityData));
             }).type(ChatColor.class);
